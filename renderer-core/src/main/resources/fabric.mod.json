@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "atlas-engine-core",
+  "version": "${version}",
+  "name": "Atlas Engine Core",
+  "description": "Portable Java API and backend SPI for the Atlas Engine.",
+  "license": "MIT",
+  "environment": "*"
+}

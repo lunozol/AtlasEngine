@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "atlas-engine",
+  "version": "${version}",
+  "name": "Atlas Engine",
+  "description": "Minecraft/Fabric adapter for the portable Atlas Engine API.",
+  "authors": [],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "io.github.atlas.engine.render.AtlasEngineClient"
+    ]
+  },
+  "mixins": [
+    "atlas-engine.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}",
+    "atlas-engine-core": "*"
+  }
+}

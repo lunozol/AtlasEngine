@@ -1,0 +1,81 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.19.7'
+    id 'java-library'
+    id 'maven-publish'
+}
+
+group = rootProject.group
+version = rootProject.version
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+    api project(':renderer-core')
+    include project(':renderer-core')
+
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+test {
+    useJUnitPlatform()
+}
+
+def resourceVersion = project.version
+def resourceMinecraftVersion = project.minecraft_version
+def resourceLoaderVersion = project.loader_version
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'minecraft_version', project.minecraft_version
+    inputs.property 'loader_version', project.loader_version
+    filteringCharset = 'UTF-8'
+    filesMatching('fabric.mod.json') {
+        expand version: resourceVersion,
+                minecraft_version: resourceMinecraftVersion,
+                loader_version: resourceLoaderVersion
+    }
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 25
+}
+
+jar {
+    from(rootProject.file('LICENSE')) {
+        rename { "${it}_atlas-engine-fabric" }
+    }
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            artifactId = 'atlas-engine-fabric'
+            from components.java
+        }
+    }
+    repositories {
+        def repositoryUrl = providers.environmentVariable('MAVEN_REPOSITORY_URL').orNull
+        if (repositoryUrl) {
+            maven {
+                name = 'external'
+                url = uri(repositoryUrl)
+                credentials {
+                    username = providers.environmentVariable('MAVEN_USERNAME').orNull
+                    password = providers.environmentVariable('MAVEN_PASSWORD').orNull
+                }
+            }
+        }
+    }
+}

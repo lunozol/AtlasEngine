@@ -1,0 +1,6 @@
+plugins {
+    id 'base'
+}
+
+group = project.maven_group
+version = project.atlas_engine_version
